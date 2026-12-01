@@ -34,6 +34,14 @@ function checkLine(line: string, where: string): void {
   if (line.includes("\n")) {
     throw new Error(`${where}: line must be a single line`);
   }
+  if (line !== line.trim()) {
+    throw new Error(`${where}: line must not start or end with whitespace`);
+  }
+  if (/[^\x00-\x7F]/.test(line)) {
+    throw new Error(
+      `${where}: line must be plain ASCII, so bytes and characters agree`,
+    );
+  }
   if (!line.toLowerCase().startsWith("one star")) {
     throw new Error(`${where}: line must read as a one-star review`);
   }
