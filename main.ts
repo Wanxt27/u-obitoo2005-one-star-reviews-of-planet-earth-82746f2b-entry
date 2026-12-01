@@ -10,8 +10,9 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The review: a planet review, a specific complaint, a tight turn.
+// The landlord thread runs through it: free trial, rent, his sun.
 const REVIEW =
-  "One star. Lovely from space, but the free trial ends at birth, rent is charged for dirt, and the sun burns you just for looking at it.";
+  "One star. Lovely from space, but the free trial ends at birth, you pay rent for dirt, and the landlord's sun burns you just for looking at it.";
 
 const OUTPUT_DIR = "/output";
 const OUTPUT_PATH = join(OUTPUT_DIR, "entry.txt");
@@ -38,6 +39,12 @@ function checkLine(line: string, where: string): void {
   }
   if (!line.toLowerCase().includes("planet") && !line.includes("space")) {
     throw new Error(`${where}: line must review the planet`);
+  }
+  if (!line.includes("free trial")) {
+    throw new Error(`${where}: line must keep its fresh angle, the free trial`);
+  }
+  if (!line.includes("landlord")) {
+    throw new Error(`${where}: line must keep its landlord thread`);
   }
 }
 
